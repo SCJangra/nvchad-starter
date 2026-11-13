@@ -1,3 +1,6 @@
+-- Enable UI2
+require("vim._core.ui2").enable({ msg = { targets = "msg" } })
+
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = ","
 

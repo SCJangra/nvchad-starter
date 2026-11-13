@@ -3,6 +3,7 @@ require "nvchad.options"
 -- add yours here!
 
 local o = vim.o
+local g = vim.g
 
 -- Font
  o.guifont = "Iosevka,Symbols Nerd Font:h14"
@@ -20,3 +21,11 @@ o.whichwrap = '<,>,[,],b,s'
 o.scrolloff = 10
 
 o.signcolumn = "yes"
+
+o.cmdheight = 0
+
+-- Disable borders globally
+o.winborder = "none"
+
+-- Enable .editorconfig
+g.editorconfig = true
