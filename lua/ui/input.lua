@@ -1,13 +1,13 @@
 local api = vim.api
-local g   = vim.g
 local fn  = vim.fn
 local map = vim.keymap.set
 local cmd = vim.cmd
 
+local ns = api.nvim_create_namespace("ui.input")
 
-local function get_title_win_layout(title, scope)
+local function get_input_win_layout(scope)
   local layout = {}
-  layout.width = math.max(50, fn.strdisplaywidth(title))
+  layout.width = 50
   layout.height = 1
   layout.style = "minimal"
 
@@ -24,63 +24,43 @@ local function get_title_win_layout(title, scope)
   return layout
 end
 
-local function get_input_win_layout(title_win, title_win_layout)
-  return {
-    relative = "win",
-    win = title_win,
-    width = title_win_layout.width,
-    height = title_win_layout.height,
-    row = 1,
-    col = g.sarthi and 0 or -1,
-    style = "minimal"
-  }
-end
-
-local function create_buf(default, is_input)
+local function create_buf(default, prompt)
   local buf = api.nvim_create_buf(false, true)
 
   vim.bo[buf].bufhidden = "wipe"
   vim.bo[buf].swapfile = false
+  vim.bo[buf].buftype = "prompt"
 
-  if is_input then
-    vim.bo[buf].buftype = "prompt"
-    api.nvim_buf_set_lines(buf, 0, -1, false, { default })
-    fn.prompt_setprompt(buf, "")
-  else
-    api.nvim_buf_set_lines(buf, 0, -1, false, { default })
-    vim.bo[buf].modifiable = false
+  fn.prompt_setprompt(buf, "") -- before the default, as it rewrites the prompt line
+
+  api.nvim_buf_set_lines(buf, 0, -1, false, { default })
+
+  -- The prompt as a placeholder: drawn over the line whenever it is empty
+  local function placeholder()
+    api.nvim_buf_clear_namespace(buf, ns, 0, -1)
+    if api.nvim_buf_get_lines(buf, 0, 1, false)[1] == "" then
+      api.nvim_buf_set_extmark(buf, ns, 0, 0, { virt_text = { { prompt, "Comment" } }, virt_text_pos = "overlay" })
+    end
   end
+
+  placeholder()
+  api.nvim_buf_attach(buf, false, { on_lines = placeholder })
 
   return buf
 end
 
-local function create_win(buf, layout, is_input)
-  local open_win = g.sarthi and require("sarthi").api.nvim_open_win or api.nvim_open_win
+local function create_win(buf, layout)
+  local open_win = require("sarthi").api.nvim_open_win
 
-  if g.sarthi then
-    local padding = 8
-
-    layout.sarthi = {
-      padding = {
-        enabled = true,
-        size = is_input and padding or { right = padding, left = padding }
-      }
+  layout.sarthi = {
+    padding = {
+      enabled = true,
+      size = 8
     }
-  else
-    layout.border = is_input
-      and { " ", " ", " ", " ", " ", " ", " ", " " }
-      or  { "", "", "", " ", "", "", "", " " }
-  end
+  }
 
-  local win = is_input
-    and open_win(buf, true, layout)
-    or  open_win(buf, false, layout)
-
-  if is_input then
-    vim.wo[win].winhighlight = "Normal:NormalFloat,FloatBorder:NormalFloat"
-  else
-    vim.wo[win].winhighlight = "Normal:StatusLine,FloatBorder:StatusLine"
-  end
+  local win = open_win(buf, true, layout)
+  vim.wo[win].winhighlight = "Normal:NormalFloat,FloatBorder:NormalFloat"
 
   return win
 end
@@ -91,21 +71,14 @@ vim.ui.input = function (opts, on_confirm)
   local default = opts.default or ""
   local scope = opts.scope or "editor"
 
-  local title_buf = create_buf(prompt, false)
-  local input_buf = create_buf(default, true)
-
-  local title_win_layout = get_title_win_layout(prompt, scope)
-  local title_win        = create_win(title_buf, title_win_layout, false)
-
-  local input_win_layout = get_input_win_layout(title_win, title_win_layout)
-  local input_win        = create_win(input_buf, input_win_layout, true)
+  local input_buf = create_buf(default, prompt)
+  local input_win = create_win(input_buf, get_input_win_layout(scope))
 
   local done = false
   local function callback(input)
     if done then return end
     done = true
     cmd.stopinsert()
-    if api.nvim_win_is_valid(title_win) then api.nvim_win_close(title_win, true) end
     if api.nvim_win_is_valid(input_win) then api.nvim_win_close(input_win, true) end
     on_confirm(input)
   end
