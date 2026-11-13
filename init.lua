@@ -35,7 +35,7 @@ dofile(vim.g.base46_cache .. "statusline")
 require "options"
 require "autocmds"
 if vim.g.sarthi then
-  require("sarthi").setup(require("ui.gui"))
+  require "ui.sarthi"
   require "ui.input"
 end
 
