@@ -7,18 +7,22 @@ local ns = api.nvim_create_namespace("ui.input")
 
 local function get_input_win_layout(scope)
   local layout = {}
+  layout.external = true
   layout.width = 50
   layout.height = 1
   layout.style = "minimal"
 
+  layout.sarthi = {}
+  layout.sarthi.place = {}
+
   if scope == "cursor" then
-    layout.relative = "cursor"
-    layout.row = 1
-    layout.col = 0
+    layout.sarthi.place.relative = "cursor"
+    layout.sarthi.place.row = 1
+    layout.sarthi.place.col = 0
   else
-    layout.relative = "editor"
-    layout.row = math.floor((vim.o.lines - layout.height) / 8)
-    layout.col = math.floor((vim.o.columns - layout.width) / 2)
+    layout.sarthi.place.relative = "editor"
+    layout.sarthi.place.row = math.floor((vim.o.lines - layout.height) / 8)
+    layout.sarthi.place.col = math.floor((vim.o.columns - layout.width) / 2)
   end
 
   return layout
@@ -52,11 +56,9 @@ end
 local function create_win(buf, layout)
   local open_win = require("sarthi").api.nvim_open_win
 
-  layout.sarthi = {
-    padding = {
-      enabled = true,
-      size = 8
-    }
+  layout.sarthi.padding = {
+    enabled = true,
+    size = 8
   }
 
   local win = open_win(buf, true, layout)
