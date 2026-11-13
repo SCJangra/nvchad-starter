@@ -1,5 +1,5 @@
 local opts = {
-  ft_ignore = { 'neo-tree', 'Neogit*', 'help' }
+  ft_ignore = { 'neo-tree', 'Neogit*', 'help', 'cmd', 'msg', 'pager', 'dialog' } -- ui2 windows
 }
 
 local config = function(_, o)
