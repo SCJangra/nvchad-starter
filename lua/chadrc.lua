@@ -13,6 +13,12 @@ M.base46 = {
 		Comment = { italic = true },
 		["@comment"] = { italic = true },
 	},
+
+	-- llama.vim's ghost text, like blink's, and its stats after it
+	hl_add = {
+		llama_hl_fim_hint = { fg = "grey_fg" },
+		llama_hl_fim_info = { fg = "grey" },
+	},
 }
 
 M.ui = {
