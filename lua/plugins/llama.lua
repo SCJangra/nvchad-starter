@@ -1,10 +1,17 @@
 -- Ghost text completion from a local llama-server (http://127.0.0.1:8012, started outside Neovim)
--- <Tab> accepts it all, <S-Tab> a line, <C-l>/<C-h> cycle; these exist only while a suggestion shows.
+-- <C-l> accepts it all, <S-Tab> a line, <M-j>/<M-k> cycle; these exist only while a suggestion shows.
 -- Insert mode keys must not use <leader>: it is `,`, which would make every typed comma wait.
 local config = {
   keymap_fim_trigger     = "",
   keymap_fim_accept_word = "",
   keymap_debug_toggle    = "",
+  show_info              = 0, -- no stats after the suggestion
+  stop_strings_fim       = { "\n" }, -- one line only: more are drawn as virt_lines, pushing the code below down
+
+  -- <Tab> stays a plain Tab, so accepting takes <C-l> and cycling moves to <M-j>/<M-k>
+  keymap_fim_accept_full = "<C-l>",
+  keymap_fim_next        = "<M-j>",
+  keymap_fim_prev        = "<M-k>",
 
   -- Instruct edits need a chat model, the FIM server has none
   keymap_inst_trigger  = "",
