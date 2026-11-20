@@ -15,7 +15,7 @@ map('n', '<C-j>', '<C-w>j', { desc = 'Window down' })
 map('n', '<C-k>', '<C-w>k', { desc = 'Window up' })
 
 -- Nvim
-map('n', '<leader>c', '<CMD>bd<CR>', { desc = 'Close buffer' })
+map('n', '<leader>c', function() require('nvchad.tabufline').close_buffer() end, { desc = 'Close buffer' })
 map('n', '<leader>h', '<CMD>noh<CR>', { desc = 'Clear highlight' })
 map('n', '<leader>q', '<CMD>q<CR>', { desc = 'Close window' })
 map('n', '<leader>w', '<CMD>w<CR>', { desc = 'Save file' })
