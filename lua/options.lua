@@ -1,7 +1,5 @@
 require "nvchad.options"
 
--- add yours here!
-
 local o = vim.o
 local g = vim.g
 
@@ -11,7 +9,7 @@ local g = vim.g
 -- Folds: from treesitter, or from the language server without it (see autocmds.lua), all open at first
 o.foldmethod = 'expr'
 o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-o.foldtext = "v:lua.require'fold'.text()" -- `local a = { … }`
+o.foldtext = "v:lua.require'fold'.text()"
 o.foldlevel = 99
 o.foldlevelstart = 99
 o.foldcolumn = '1'
@@ -25,7 +23,7 @@ o.signcolumn = "yes"
 o.cmdheight = 0
 
 -- Disable borders globally
-o.winborder = "none"
+o.winborder = 'single'
 
 -- Enable .editorconfig
 g.editorconfig = true
