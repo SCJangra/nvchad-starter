@@ -17,9 +17,8 @@ return {
     opts.on_reposition = require("tiny-cmdline").adapters.blink
     require("tiny-cmdline").setup(opts)
 
-    -- Title and border link to telescope and blink groups (hl_add in chadrc); load their
-    -- highlights here since those plugins may not have loaded yet
+    -- Title links to a telescope group (hl_add in chadrc); load its highlights here since
+    -- telescope may not have loaded yet
     dofile(vim.g.base46_cache .. "telescope")
-    dofile(vim.g.base46_cache .. "blink")
   end
 }
