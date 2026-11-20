@@ -11,6 +11,7 @@ local function get_input_win_layout(scope)
   layout.width = 50
   layout.height = 1
   layout.style = "minimal"
+  layout.border = "none"
 
   layout.sarthi = {}
   layout.sarthi.place = {}
