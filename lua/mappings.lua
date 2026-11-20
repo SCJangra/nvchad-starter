@@ -38,10 +38,6 @@ map('x', '<leader>/', 'gc', { remap = true, desc = 'Toggle comment' })
 map('n', '<A-h>', '<CMD>tabprevious<CR>', { desc = 'Prev tab' })
 map('n', '<A-l>', '<CMD>tabnext<CR>', { desc = 'Next tab' })
 
--- Package Managers
-map('n', '<leader>Ls', '<CMD>Lazy show<CR>', { desc = 'Show packages' })
-map('n', '<leader>LS', '<CMD>Lazy sync<CR>', { desc = 'Sync packages' })
-
 -- Buffers
 map("n", "L", function() require("nvchad.tabufline").next() end, { desc = "Next buffer" })
 map("n", "H", function() require("nvchad.tabufline").prev() end, { desc = "Prev buffer" })

@@ -27,7 +27,7 @@ return {
   -- Read once, when the plugin loads
   init = function() vim.g.llama_config = config end,
   keys = {
-    { '<leader>at', '<CMD>LlamaToggleAutoFim<CR>', desc = 'Toggle AI suggestions' },
-    { '<leader>ad', function() vim.fn['llama#debug_toggle']() end, desc = 'Toggle AI debug log' },
+    { '<leader>Lt', '<CMD>LlamaToggleAutoFim<CR>', desc = 'Toggle AI suggestions' },
+    { '<leader>Ld', function() vim.fn['llama#debug_toggle']() end, desc = 'Toggle AI debug log' },
   },
 }
