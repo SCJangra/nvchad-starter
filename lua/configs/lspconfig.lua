@@ -7,6 +7,7 @@ local lspconfig = require("nvchad.configs.lspconfig")
 lspconfig.on_attach = function (_, bufnr)
   local opts = function(desc) return { buffer = bufnr, desc = "LSP " .. desc } end
 
+  map("n", "gd",         lsp.buf.definition, opts "go to declaration")
   map("n", "gD",         lsp.buf.declaration, opts "go to declaration")
   map("n", "<leader>lr", lsp.buf.rename, opts "rename")
   map("n", "<leader>la", lsp.buf.code_action, opts "code action")
