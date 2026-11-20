@@ -18,6 +18,13 @@ M.base46 = {
 	hl_add = {
 		llama_hl_fim_hint = { fg = "grey_fg" },
 		llama_hl_fim_info = { fg = "grey" },
+
+    -- tiny-cmdline follows telescope's prompt title and blink's menu border
+    TinyCmdlineTitle = { link = "TelescopePromptTitle" },
+    TinyCmdlineBorder = { link = "BlinkCmpMenuBorder" },
+
+    -- Default floats use the blink's menu border
+    FloatBorder = { link = "BlinkCmpMenuBorder" },
 	},
 }
 
