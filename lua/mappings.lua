@@ -13,6 +13,10 @@ map('n', '<C-h>', '<C-w>h', { desc = 'Window left' })
 map('n', '<C-l>', '<C-w>l', { desc = 'Window right' })
 map('n', '<C-j>', '<C-w>j', { desc = 'Window down' })
 map('n', '<C-k>', '<C-w>k', { desc = 'Window up' })
+map('t', '<C-h>', '<C-\\><C-n><C-w>h', { desc = 'Window left' })
+map('t', '<C-l>', '<C-\\><C-n><C-w>l', { desc = 'Window right' })
+map('t', '<C-j>', '<C-\\><C-n><C-w>j', { desc = 'Window down' })
+map('t', '<C-k>', '<C-\\><C-n><C-w>k', { desc = 'Window up' })
 
 -- Nvim
 map('n', '<leader>c', function() require('nvchad.tabufline').close_buffer() end, { desc = 'Close buffer' })
