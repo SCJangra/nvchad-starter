@@ -24,6 +24,7 @@ local config = {
 return {
   'ggml-org/llama.vim',
   event = 'InsertEnter',
+  enabled = false,
   -- Read once, when the plugin loads
   init = function() vim.g.llama_config = config end,
   keys = {
